@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 선택 동기 알아보기</title>
+    <style>
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        p.desc {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+        .question-card {
+            background: #fafafa;
+            border: 1px solid #eaeaea;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .question-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            color: #34495e;
+        }
+        .option-label {
+            display: block;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+        .option-label:hover {
+            background: #f0f7ff;
+            border-color: #3498db;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #3498db;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #resultArea {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .result-desc {
+            font-size: 1rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>나의 선택 동기 알아보기 🔍</h1>
+    <p class="desc">각 질문을 읽고 나의 상황과 가장 가까운 것을 하나만 골라주세요.</p>
+
+    <form id="surveyForm">
+        <!-- 문항 1 -->
+        <div class="question-card">
+            <div class="question-title">1. 과거에 담배, 술, 또는 약물(다이어트약 등)을 처음 시도하게 되었을 때, 가장 큰 이유는 무엇이었나요?</div>
+            <label class="option-label"><input type="radio" name="q1" value="A"> 친구나 선배들이 하는 것을 보고 같이 어울리기 위해서 (거절하기 어려워서)</label>
+            <label class="option-label"><input type="radio" name="q1" value="B"> 학업, 진로, 가족 문제 등으로 스트레스를 많이 받아서 (우울하거나 답답해서)</label>
+            <label class="option-label"><input type="radio" name="q1" value="C"> 체중 감량, 피로 회복 등 몸에 특정한 효과를 빠르게 얻고 싶어서</label>
+            <label class="option-label"><input type="radio" name="q1" value="D"> 단순히 어떤 기분인지 궁금한 호기심 때문에 (크게 위험하지 않다고 생각해서)</label>
+        </div>
+
+        <!-- 문항 2 -->
+        <div class="question-card">
+            <div class="question-title">2. 앞으로 만약 그것(담배, 술, 약물 등)이 다시 생각난다면, 어떤 상황일 것 같나요?</div>
+            <label class="option-label"><input type="radio" name="q2" value="A"> 친구들과 모여서 신나게 놀거나, 무리에 껴야 할 때</label>
+            <label class="option-label"><input type="radio" name="q2" value="B"> 시험 기간이거나 누군가에게 혼나서 기분이 몹시 안 좋을 때</label>
+            <label class="option-label"><input type="radio" name="q2" value="C"> 살이 찐 것 같아 불안하거나, 밤을 새워 공부해야 하는 등 목표가 있을 때</label>
+            <label class="option-label"><input type="radio" name="q2" value="D"> 새롭게 유행하는 제품(신상 전자담배, 숏폼 유행 약물 등)을 보았을 때</label>
+        </div>
+
+        <!-- 문항 3 -->
+        <div class="question-card">
+            <div class="question-title">3. 자신의 경험(선택)에 대해 평소 나의 솔직한 생각은 어떤가요?</div>
+            <label class="option-label"><input type="radio" name="q3" value="A"> "나만 안 하면 친구들과 멀어지거나 소외될까 봐 어쩔 수 없는 부분도 있다."</label>
+            <label class="option-label"><input type="radio" name="q3" value="B"> "이거라도 없으면 답답한 현실이나 스트레스를 버티기 힘들다."</label>
+            <label class="option-label"><input type="radio" name="q3" value="C"> "내가 필요할 때만 목적을 위해 사용하는 것이니 언제든 내 의지로 끊을 수 있다."</label>
+            <label class="option-label"><input type="radio" name="q3" value="D"> "생각보다 건강에 크게 나쁜 것 같지 않고, 남들도 다 한 번쯤은 해보는 것이다."</label>
+        </div>
+
+        <button type="submit">결과 확인하기</button>
+    </form>
+
+    <div id="resultArea">
+        <div class="result-title" id="resultTitle"></div>
+        <div class="result-desc" id="resultDesc"></div>
+    </div>
+</div>
+
+<script>
+    const resultData = {
+        'A': {
+            title: "🤝 당신은 [A. 소속감 탐구반] 입니다.",
+            desc: "나의 선택 이면에는 '관계와 소속감'에 대한 강한 욕구가 자리 잡고 있습니다. 친구의 제안을 거절하는 것이 왜 어려운지, 무리에 속하기 위한 나의 선택이 어떻게 나를 옭아매는 '의존'으로 변하는지 함께 탐구해 봅시다.",
+            color: "#e8f8f5",
+            textColor: "#1abc9c"
+        },
+        'B': {
+            title: "🌧️ 당신은 [B. 스트레스 해소반] 입니다.",
+            desc: "나의 선택 이면에는 '스트레스와 감정적 도피'에 대한 필요성이 자리 잡고 있습니다. 우울함이나 답답함을 피하기 위한 순간의 선택이 어떻게 우리 뇌의 호르몬을 속이고 점진적인 '의존'을 낳는지 함께 탐구해 봅시다.",
+            color: "#fdedec",
+            textColor: "#e74c3c"
+        },
+        'C': {
+            title: "🎯 당신은 [C. 일상속 무의식반] 입니다.",
+            desc: "나의 선택 이면에는 다이어트, 피로 회복 등 '특정 목적 달성'에 대한 조급함이 자리 잡고 있습니다. 스스로 통제할 수 있다고 믿었던 기능적 선택이, 내성으로 인해 어떻게 신체적 '의존'의 굴레로 빠지게 되는지 함께 탐구해 봅시다.",
+            color: "#fef9e7",
+            textColor: "#f1c40f"
+        },
+        'D': {
+            title: "🧐 당신은 [D. 팩트 체크반] 입니다.",
+            desc: "나의 선택 이면에는 '단순한 호기심과 잘못된 정보(인지 왜곡)'가 자리 잡고 있습니다. '이 정도는 괜찮겠지'라는 생각과 화려한 마케팅이 어떻게 우리의 선택을 조작하여 깊은 '의존'으로 이끄는지 함께 팩트체크해 봅시다.",
+            color: "#f4f6f7",
+            textColor: "#34495e"
+        }
+    };
+
+    document.getElementById('surveyForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // 각 문항의 응답 가져오기
+        const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+        const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+        const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+
+        // 유효성 검사
+        if(!q1 || !q2 || !q3) {
+            alert('모든 문항에 응답해주세요.');
+            return;
+        }
+
+        // 응답 빈도 계산
+        const counts = { A: 0, B: 0, C: 0, D: 0 };
+        counts[q1]++;
+        counts[q2]++;
+        counts[q3]++;
+
+        let maxCount = 0;
+        let candidates = [];
+
+        // 최다 응답 찾기
+        for (const [key, value] of Object.entries(counts)) {
+            if (value > maxCount) {
+                maxCount = value;
+                candidates = [key];
+            } else if (value === maxCount) {
+                candidates.push(key);
+            }
+        }
+
+        // 결과 판별 (동점일 경우 문항 1의 응답을 최우선으로 함)
+        let finalResult = candidates.length > 1 ? q1 : candidates[0];
+
+        // 결과 화면 출력
+        const resultArea = document.getElementById('resultArea');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultDesc = document.getElementById('resultDesc');
+        const formArea = document.getElementById('surveyForm');
+
+        const data = resultData[finalResult];
+        
+        resultArea.style.backgroundColor = data.color;
+        resultTitle.style.color = data.textColor;
+        resultTitle.innerText = data.title;
+        resultDesc.innerText = data.desc;
+
+        // 폼 숨기고 결과 보여주기
+        formArea.style.display = 'none';
+        resultArea.style.display = 'block';
+    });
+</script>
+
+</body>
+</html>
